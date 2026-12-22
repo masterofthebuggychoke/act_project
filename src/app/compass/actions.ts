@@ -12,7 +12,7 @@ export async function saveCompass(_: ActionResult, fd: FormData): Promise<Action
   const supabase = await createClient();
   const id = str(fd, "id");
   const row = {
-    section: str(fd, "section") || "life",
+    section: str(fd, "section") || "turning-points",
     title: str(fd, "title"),
     body: text(fd, "body"),
     sort_order: int(fd, "sort_order"),

@@ -17,7 +17,7 @@ export default async function EditCompass({
   const { id } = await params;
   const { section } = await searchParams;
   await requireOwner(`/compass/edit/${id}`);
-  let entry: Partial<CompassEntry> = { section: section ?? "life", visibility: "inherit", sort_order: 0 };
+  let entry: Partial<CompassEntry> = { section: section ?? "turning-points", visibility: "inherit", sort_order: 0 };
   if (id !== "new") {
     const supabase = await createClient();
     const { data } = await supabase.from("compass_entries").select("*").eq("id", id).maybeSingle();
