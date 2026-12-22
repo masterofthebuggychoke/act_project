@@ -148,6 +148,7 @@ main{max-width:var(--w,58rem);margin:0 auto;padding:.5rem 1.25rem 6rem}
 .note:before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(111,183,168,.55);transform:rotate(2deg)}
 
 /* ---------- manual ---------- */
+.cmp-title{font-family:var(--pixel);font-weight:400;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.45;color:var(--orange);margin-top:.5rem;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 .tabs{display:flex;gap:.35rem;overflow-x:auto;padding:0 .6rem;margin-bottom:-3px;position:relative;z-index:1}
 .tab{flex-shrink:0;font-family:var(--pixel);font-size:.75rem;color:var(--dim);text-decoration:none;padding:.65rem .9rem .5rem;background:var(--edge);border:3px solid var(--edge);border-bottom:0;border-radius:8px 8px 0 0}
 .tab:hover{color:var(--cream)}
@@ -549,18 +550,25 @@ function home() {
 }
 
 /* ---------- Life Compass ---------- */
-function compass() {
-  const body = COMPASS.map((s, i) => `<section class="${i ? "stitch" : ""}" style="${i ? "margin-top:3rem;padding-top:3rem" : ""}">
-    <p class="term orange" style="font-size:1.2rem;letter-spacing:.06em">WAYPOINT ${pad(i + 1)} · ${esc(s.en).toUpperCase()}</p>
-    <h2 class="px" style="font-size:1.3rem;margin-top:.3rem">${esc(s.ko)}</h2>
-    ${s.entries.map((e, j) => `<div style="margin-top:${j ? "3rem" : "1.8rem"}">${e.title ? `<h3 class="px" style="font-size:1.05rem;margin-bottom:.9rem">${esc(e.title)}</h3>` : ""}<div class="read">${prose(e.body)}</div>
-      ${e.date ? `<p class="term dim" style="margin-top:.8rem">${fmt(e.date)}</p>` : ""}</div>`).join("")}
-  </section>`).join("");
+function compass(slug) {
+  const slugs = ["turning-points", "values"];
+  const i = Math.max(0, slugs.indexOf(slug)), sec = COMPASS[i];
+  const tabs = COMPASS.map((c, k) => `<a class="tab ${k === i ? "on" : ""}" href="#/compass/${slugs[k]}"><span class="n">${pad(k + 1)}</span>${esc(c.ko)}</a>`).join("");
+  const entries = sec.entries.map((e, n) => `<article class="cmp-entry" style="${n ? "margin-top:3.6rem;padding-top:3rem;border-top:2px dashed rgba(111,183,168,.22)" : ""}">
+      <p class="term teal" style="font-size:1.1rem;letter-spacing:.08em">ENTRY ${pad(n + 1)}</p>
+      ${e.title ? `<h3 class="cmp-title">${esc(e.title)}</h3>` : ""}
+      <div class="read" style="margin-top:1.4rem">${prose(e.body)}</div>
+      ${e.date ? `<p class="term dim" style="margin-top:.8rem">${fmt(e.date)}</p>` : ""}</article>`).join("");
   return shell({ deck: "compass", title: "Life Compass", sub: `<p class="px">나의 삶에 대한 방향성</p>` },
-    `<article class="panel rivets pad" style="max-width:48rem;margin:0 auto">${body}</article>`);
+    `<div style="max-width:50rem;margin:0 auto"><nav class="tabs">${tabs}</nav>
+    <article class="panel rivets pad">
+      <header style="border-bottom:2px dashed rgba(111,183,168,.25);padding-bottom:1.3rem;margin-bottom:2.4rem">
+        <p class="term orange" style="font-size:1.2rem;letter-spacing:.06em">WAYPOINT ${pad(i + 1)} · ${esc(sec.en).toUpperCase()}</p>
+        <h2 class="px" style="font-size:1.35rem;margin-top:.3rem">${esc(sec.ko)}</h2></header>
+      ${entries}
+    </article></div>`);
 }
 
-/* ---------- Life Manual ---------- */
 function manual(slug) {
   const marks = store.get("manual-marks", []);
   const isMarks = slug === "bookmarked";
@@ -809,7 +817,7 @@ function route() {
   const [, a = "", b = ""] = decodeURIComponent(location.hash.replace(/^#/, "")).split("/");
   switch (a) {
     case "": return home();
-    case "compass": return compass();
+    case "compass": return compass(b);
     case "manual": return manual(b);
     case "cv": return b ? project(b) : cv();
     case "recovery": return recovery();
