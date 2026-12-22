@@ -289,7 +289,10 @@ const SITE = {
 // Life Compass — entries: [{ title: "", body: "", date: "2026-12-22" }]
 const COMPASS = [
   { en: "Turning Points", ko: "내 삶의 전환점", entries: [] },
-  { en: "What I Value",   ko: "내 삶의 가치",   entries: [] },
+  { en: "What I Value",   ko: "내 삶의 가치",   entries: [
+    { title: "절대 나 자신을 잃지 말자.", body: "살아가다 보면 수상, 학점, 돈 등 어떤 목표를 이루기 위해 무리를 해야 하는 순간이 온다. 때로는 자신의 한계를 넘어서는 노력도 필요하다고 생각한다. 그러나 어떠한 목표를 이루기 위해서라도 절대 나 자신을 잃어서는 안 된다.\n\n목표를 나 자신보다 높은 우선순위에 두는 순간, 조금씩 나 자신을 잃어가기 시작한다. 목표에 지나치게 몰두하다 보면 체력적으로 무리하게 되고, 나만의 생활 리듬을 잃게 된다. 마음은 점점 조급해지고, 그 과정에서 삶의 다른 소중한 부분들을 놓치게 된다.\n\n내가 이루고자 하는 목표들은 결국 더 나은 삶을 살아가기 위한 것이다. 그런데 그 목표를 이루기 위해 오히려 내 삶을 희생하고 있다면, 무엇을 위해 노력하고 있는지 다시 한번 생각해 보아야 한다.\n\n목표를 향해 치열하게 노력하되, 그 과정에서도 나의 건강과 감정, 일상의 균형을 돌볼 줄 알아야 한다. 목표를 이루지 못했다고 해서 나 자신의 가치가 낮아지는 것도 아니다.\n\n성취는 내 삶을 이루는 하나의 요소이지, 내 삶 그 자체는 아니다. 무엇을 이루느냐만큼이나 어떤 모습으로 살아가느냐도 중요하다는 사실을 잊지 말자." },
+    { title: "겸손하고, 감사하자.", body: "공부와 운동을 하면서 가장 크게 느낀 것 중 하나는 세상에는 뛰어난 사람들이 정말 많다는 것이다. 내가 어느 정도 성장했다고 느끼는 순간에도, 여전히 배울 것이 많고 나보다 앞서 있는 사람들이 있었다.\n\n그리고 내가 이룬 성취는 온전히 나 혼자만의 노력으로 만들어진 것이 아니다. 그 안에는 나를 가르쳐 준 사람들, 나에게 기회를 준 사람들, 나를 응원해 준 사람들의 영향이 분명히 담겨 있다. 내가 누려온 환경과 기회 역시 당연하게 주어진 것만은 아니다.\n\n모든 것을 혼자 이루어냈다는 착각에 빠지지 말자. 그러한 생각은 타인에게 감사할 기회를 잃게 할 뿐만 아니라, 앞으로의 모든 어려움도 혼자 감당해야 한다는 부담으로 이어질 수 있다.\n\n그렇다고 겸손이 나 자신을 낮추는 것이라고 생각하지는 않는다. 자신을 의도적으로 낮추려는 태도 역시 어쩌면 자신을 높고 낮음의 기준으로 바라보는 데서 비롯되는 것일 수 있다.\n\n내가 생각하는 겸손은 나 자신을 과대평가하지도, 과소평가하지도 않고 있는 그대로 받아들이는 것이다. 자신의 성취를 인정하면서도 부족함을 받아들일 수 있고, 다른 사람의 성취를 진심으로 인정하며 그들에게 배울 수 있는 태도이다.\n\n내가 가진 것들을 당연하게 여기지 말고, 내가 이루어 온 것들을 혼자만의 공으로 여기지 말자.\n\n성장할수록 더 많이 배우고, 성취할수록 더 많이 감사할 줄 아는 사람이 되자." }
+  ] },
 ];
 
 const MANUAL = [
@@ -547,7 +550,7 @@ function compass() {
   const body = COMPASS.map((s, i) => `<section class="${i ? "stitch" : ""}" style="${i ? "margin-top:3rem;padding-top:3rem" : ""}">
     <p class="term orange" style="font-size:1.2rem;letter-spacing:.06em">WAYPOINT ${pad(i + 1)} · ${esc(s.en).toUpperCase()}</p>
     <h2 class="px" style="font-size:1.3rem;margin-top:.3rem">${esc(s.ko)}</h2>
-    ${s.entries.map(e => `<div style="margin-top:1.8rem">${e.title ? `<h3 class="px" style="font-size:1.05rem;margin-bottom:.9rem">${esc(e.title)}</h3>` : ""}<div class="read">${prose(e.body)}</div>
+    ${s.entries.map((e, j) => `<div style="margin-top:${j ? "3rem" : "1.8rem"}">${e.title ? `<h3 class="px" style="font-size:1.05rem;margin-bottom:.9rem">${esc(e.title)}</h3>` : ""}<div class="read">${prose(e.body)}</div>
       ${e.date ? `<p class="term dim" style="margin-top:.8rem">${fmt(e.date)}</p>` : ""}</div>`).join("")}
   </section>`).join("");
   return shell({ deck: "compass", title: "Life Compass", sub: `<p class="px">나의 삶에 대한 방향성</p>` },
