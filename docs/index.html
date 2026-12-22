@@ -211,9 +211,7 @@ main{max-width:var(--w,56rem);margin:0 auto;padding:.5rem 1.25rem 6rem}
 </header>
 <div id="app"></div>
 <footer class="foot">
-  이 데모는 정적 HTML이라 책갈피와 편지가 이 브라우저에만 저장됩니다.
-  전체 버전(Next.js + Supabase, 로그인 · 비공개 정책 · 개봉일 잠금 · 이메일 알림)은
-  <a href="https://github.com/masterofthebuggychoke/act_project">GitHub</a>에 있습니다.
+  <a href="https://github.com/masterofthebuggychoke/act_project">GitHub</a>
 </footer>
 
 <script>
@@ -369,7 +367,7 @@ const PROJECTS = [
     results: "", tech: ["Aerodynamics", "Airfoil Optimization"], links: [], media: [] },
 ];
 
-// Nostalgia — situation / feelings / why: 직접 채워 넣을 칸 (비워두면 "아직 적지 않았어요")
+// Nostalgia — situation / feelings / why: 직접 채워 넣을 칸 (비워두면 숨김)
 const MEMORIES = [
   { id: "mom-sujin",        title: "엄마, 수진이랑", date: "2025-06-21", place: "", category: "Family", photos: ["memories/m08.jpg"] },
   { id: "takamatsu",        title: "다카마쓰에서", date: "2025-08-03", place: "다카마쓰", category: "Travel", photos: ["memories/m03.jpg", "memories/m04.jpg"] },
@@ -437,7 +435,7 @@ function compass() {
     <p class="eyebrow small" style="font-size:.9rem">${esc(s.en)}</p><h2 class="my" style="font-size:1.5rem;margin-top:.2rem">${esc(s.ko)}</h2>
     ${s.entries.length ? s.entries.map(e => `<div style="margin-top:2rem">${e.title ? `<h3 class="my" style="font-size:1.25rem;margin-bottom:1rem">${esc(e.title)}</h3>` : ""}<div class="read">${prose(e.body)}</div>
       ${e.date ? `<p class="faint small" style="margin-top:1rem">${fmt(e.date)}</p>` : ""}</div>`).join("")
-      : `<p class="hand faint" style="font-size:1.6rem;margin-top:1.5rem">아직 비어 있는 페이지.</p>`}
+      : ""}
   </section>`).join("");
   return shell({ eyebrow: "Chapter I", title: "Life Compass", sub: `<p class="my">나의 삶에 대한 방향성</p><p class="small" style="margin-top:.5rem">어디로 걸어가고 싶은지, 어떤 사람이 되고 싶은지에 대한 나의 선언.</p>` },
     `<article class="sheet pad" style="max-width:48rem;margin:0 auto">${body}</article>`);
@@ -459,7 +457,7 @@ function manual(slug) {
       <p class="no">${pad(n + 1)}${isMarks ? ` <span class="small" style="font-style:normal">· ${esc(e.cat.title)}</span>` : ""}</p>
       <h3>${esc(e.title)}</h3><div class="read" style="margin-top:1.5rem;max-width:40rem">${prose(e.body)}</div>
       <footer><button class="quiet" data-mark="${esc(e.title)}">${marks.includes(e.title) ? "책갈피 빼기" : "❦ 책갈피 꽂기"}</button></footer></article>`).join("")
-    : `<div class="sheet lined empty"><p class="hand">아직 책갈피가 없어요</p><p class="small muted" style="margin-top:1rem">마음에 남는 강령 아래의 ‘책갈피 꽂기’를 눌러보세요.</p></div>`;
+    : `<div class="sheet lined empty"><p class="hand">아직 책갈피가 없어요</p></div>`;
   return shell({ eyebrow: "Chapter II", title: "Life Manual", width: "72rem", sub: `<p class="my">나의 삶에 대한 매뉴얼</p><p class="small" style="margin-top:.5rem">실패와 시행착오, 고민 끝에 스스로 정한 행동강령.</p>` },
     `<nav class="tabs">${tabs}</nav><div class="sheet pad manual">
       <aside><p class="eyebrow small" style="font-size:.9rem">Contents</p><ol>${list.map((e, n) => `<li><a href="#" data-jump="e${n}"><span class="faint" style="font-family:var(--serif);font-style:italic">${pad(n + 1)}</span><span>${esc(e.title)}</span>${marks.includes(e.title) ? `<span style="color:var(--wax)">❦</span>` : ""}</a></li>`).join("")}</ol></aside>
@@ -527,7 +525,7 @@ function recovery() {
 let draw = { cat: "all", marked: false, cur: null, phase: "idle" };
 function memoryCard(m) {
   const marks = store.get("memory-marks", []);
-  const field = (label, v, cls = "my read") => `<section style="margin-top:2rem"><p class="eyebrow small" style="font-size:.88rem">${label}</p>${v ? `<div class="${cls}" style="margin-top:.4rem">${prose(v)}</div>` : `<p class="blank" style="margin-top:.2rem">아직 적지 않았어요.</p>`}</section>`;
+  const field = (label, v, cls = "my read") => v ? `<section style="margin-top:2rem"><p class="eyebrow small" style="font-size:.88rem">${label}</p><div class="${cls}" style="margin-top:.4rem">${prose(v)}</div></section>` : "";
   return `<article class="sheet pad" style="position:relative">${marks.includes(m.id) ? `<span class="ribbon"></span>` : ""}<div class="mem">
     <div><figure class="polaroid" style="margin:0;transform:rotate(-2deg)"><img class="a-develop" src="${m.photos[0]}" alt="${esc(m.title)}"><figcaption class="hand muted" style="text-align:center;font-size:1.5rem;margin-top:.75rem;line-height:1.2">${esc(m.title)}</figcaption></figure>
       ${m.photos.length > 1 ? `<div class="thumbs">${m.photos.slice(1).map((p, i) => `<a class="polaroid" href="${p}" target="_blank" style="transform:rotate(${i % 2 ? 2 : -1}deg)"><img src="${p}" alt=""></a>`).join("")}</div>` : ""}</div>
@@ -603,9 +601,8 @@ function capsule(tab) {
   const empty = { drafts: "쓰다 만 편지가 없어요", sealed: "아직 봉인된 편지가 없어요", ready: "지금 열어볼 편지는 없어요", opened: "아직 읽은 편지가 없어요" }[tab];
   return shell({ eyebrow: "To my future self", title: "Time Capsule", back: ["#/recovery", "Recovery Corner"], width: "64rem",
     sub: `<p class="my">미래의 나에게. 지금의 마음을 봉인해 두는 곳.</p>`, actions: `<a class="btn" href="#/write">새 편지 쓰기</a>` },
-    `<p class="notice" style="margin-bottom:1.5rem">데모 버전: 편지는 이 브라우저에만 저장돼요. 실제 버전에서는 개봉일 전까지 데이터베이스가 본문을 잠그고, 개봉일에 이메일로 알려줍니다.</p>
-    <nav class="tabs">${names.map(([k, en]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/capsule/${k}"><span class="t">${en}</span> <span class="small faint">${groups[k].length}</span></a>`).join("")}</nav>
-    <div class="sheet pad"><p class="my muted" style="margin-bottom:2rem">${names.find(n => n[0] === tab)[2]}</p>
+    `<nav class="tabs">${names.map(([k, en]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/capsule/${k}"><span class="t">${en}</span> <span class="small faint">${groups[k].length}</span></a>`).join("")}</nav>
+    <div class="sheet pad">
     ${list.length ? `<ul class="letters">${list.map(l => `<li>${l.status === "sealed" ? `<span class="waxdot">✦</span>` : ""}<h3>${esc(l.title || "제목 없는 편지")}</h3>
       <dl><dt>작성일</dt><dd>${fmt(l.writtenOn)}</dd><dt>개봉일</dt><dd>${l.openAt ? (l.demo ? new Date(l.openAt).toLocaleString("ko-KR") : fmt(l.openOn)) : "정하지 않음"}</dd>
       ${tab === "sealed" ? `<dt>남은 기간</dt><dd>${remaining(l.openAt)}</dd>` : ""}${tab === "opened" ? `<dt>읽은 날</dt><dd>${fmt(l.openedAt)}</dd>` : ""}</dl>
@@ -631,8 +628,6 @@ function write(id) {
         <div class="chips" id="presets">${PRESETS.map(([k, label]) => `<button type="button" class="chip ${composer.preset === k ? "on" : ""}" data-preset="${k}" style="font-size:.88rem;padding:.3rem .9rem">${label}</button>`).join("")}</div>
         <input type="date" class="input" name="openOn" id="openOn" min="${addMonths(todayStr(), 0)}" value="${l?.openOn || ""}" style="max-width:14rem;margin-top:.75rem;display:${composer.preset === "custom" ? "block" : "none"}">
         <p class="small" id="openPreview" style="margin-top:.75rem"></p></fieldset>
-      <fieldset class="stitch" style="border-left:0;border-right:0;border-bottom:0;margin:2rem 0 0;padding:2rem 0 0"><legend class="label" style="padding:0 .5rem 0 0">이메일 알림</legend>
-        <p class="small muted">실제 버전에서는 개봉일에 사이트 링크가 담긴 이메일을 보내고, 원하면 편지 전문도 함께 보낼 수 있어요. 데모에서는 발송하지 않습니다.</p></fieldset>
       <p class="notice" id="err" style="margin-top:2rem;display:none"></p>
       <div style="margin-top:2.5rem;display:flex;gap:.75rem;justify-content:flex-end;flex-wrap:wrap;align-items:center">
         <span class="small muted" id="saved" style="margin-right:auto"></span>
@@ -648,7 +643,7 @@ function resolveOpen() {
 }
 function updatePreview() {
   const o = resolveOpen(), el = document.getElementById("openPreview"); if (!el) return;
-  el.innerHTML = o ? (o.demo ? `개봉 예정 <strong>지금부터 1분 뒤</strong> <span class="muted">· 발표용으로 개봉 장면을 바로 보여주는 옵션이에요</span>` : `개봉 예정일 <strong>${fmt(o.openOn)}</strong> <span class="muted">· 그날 0시부터 열 수 있어요</span>`) : `<span class="muted">날짜를 골라주세요.</span>`;
+  el.innerHTML = o ? (o.demo ? `개봉 예정 <strong>지금부터 1분 뒤</strong>` : `개봉 예정일 <strong>${fmt(o.openOn)}</strong>`) : `<span class="muted">날짜를 골라주세요.</span>`;
 }
 function saveDraft() {
   const f = document.getElementById("letter"), o = resolveOpen(), all = letters();
@@ -664,7 +659,7 @@ function sealFlow() {
   err.style.display = "none";
   const modal = document.createElement("div"); modal.className = "modal";
   modal.innerHTML = `<div class="sheet" style="max-width:28rem;width:100%;padding:2.5rem 2rem;text-align:center"><p class="hand" style="font-size:2rem">이대로 봉인할까요?</p>
-    <p class="small muted" style="margin-top:1rem">봉인하면 <strong style="color:var(--ink)">${o.demo ? "1분 뒤" : fmt(o.openOn)}</strong> 전까지는 이 편지를 다시 읽거나 고칠 수 없어요. 제목과 날짜만 보입니다.</p>
+    <p class="small muted" style="margin-top:1rem">${o.demo ? "1분 뒤" : fmt(o.openOn)}까지 열 수 없어요.</p>
     <p style="margin-top:2rem;display:flex;gap:.75rem;justify-content:center"><button class="ghost" data-x>조금 더 쓸게요</button><button class="btn wax" data-ok>봉인하기</button></p></div>`;
   document.body.appendChild(modal);
   modal.querySelector("[data-x]").onclick = () => modal.remove();
