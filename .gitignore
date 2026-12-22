@@ -16,3 +16,4 @@ next-env.d.ts
 *.heic
 # …except the resized demo photos bundled with the site
 !public/**/*.jpg
+!docs/**/*.jpg
