@@ -1,7 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SUPABASE_URL } from "@/lib/env";
 
+/** Paths starting with "/" are files bundled in /public (demo content); others live in Supabase Storage. */
+const isStatic = (path: string) => path.startsWith("/");
+
 export function publicMediaUrl(path: string) {
+  if (isStatic(path)) return path;
   return `${SUPABASE_URL}/storage/v1/object/public/public-media/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
@@ -12,10 +16,11 @@ export async function signedUrls(
   paths: string[],
   expiresIn = 60 * 60,
 ): Promise<Record<string, string>> {
-  const unique = [...new Set(paths.filter(Boolean))];
-  if (!unique.length) return {};
-  const { data } = await supabase.storage.from(bucket).createSignedUrls(unique, expiresIn);
   const out: Record<string, string> = {};
+  for (const p of paths) if (p && isStatic(p)) out[p] = p;
+  const unique = [...new Set(paths.filter((p) => p && !isStatic(p)))];
+  if (!unique.length) return out;
+  const { data } = await supabase.storage.from(bucket).createSignedUrls(unique, expiresIn);
   data?.forEach((d) => {
     if (d.path && d.signedUrl) out[d.path] = d.signedUrl;
   });
