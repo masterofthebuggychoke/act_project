@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Personal photos — never commit (the repository is public)
+추억보정사진/
+*.jpg
+*.jpeg
+*.png
+*.heic
